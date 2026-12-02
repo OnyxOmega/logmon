@@ -1,18 +1,21 @@
 # logmon
 
-**Tamper-evident Windows Event Log archiver with legally defensible retention.**
+**A Windows service that archives Event Log channels on a schedule into hashed
+zips, flags any log clear it didn't perform, and prunes only after a retention
+date.**
 
-`logmon` is a Windows service that captures Windows Event Log channels on a
-rotation schedule, archives them as hashed (and optionally signed) zip archives
-with per-channel manifests, detects tampering and pre-capture loss, and prunes
-archives according to per-channel legal-retention rules.
+Each capture is a lossless backup-and-clear of the channel, written to a zip
+with a per-channel manifest (SHA-256/SHA-512, optional signature) that records
+the channel's OS configuration and any records the OS overwrote before capture.
+Every archive's filename carries its own `DELETE-AFTER` date, so it can be
+verified and pruned correctly even after it is copied off the machine.
 
-It is a **companion** to the OS Event Log system, not a replacement. It never
-alters OS log configuration.
+It works alongside the Windows Event Log, not instead of it, and never changes
+OS log settings.
 
-> **Status:** v0.0.1 (pre-release). Validated on real hardware for the capture,
-> hashing, baseline, and tamper-detection paths; standalone service
-> verification on Windows is in progress.
+> **Status:** v0.0.1 (pre-release). Hourly, daily, monthly and size-triggered
+> rotation, manifest hashing, loss baselines, and external-clear detection have
+> been verified on real hardware.
 
 ---
 
